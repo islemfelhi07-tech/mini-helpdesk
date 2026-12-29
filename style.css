@@ -290,3 +290,121 @@ main {
         grid-template-columns: 1fr;
     }
 }
+#themeBtn {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+/* DARK MODE */
+
+body.dark {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark .stats p {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark .ticket {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark .ticket h3 {
+    color: #f1f5f9;
+}
+
+body.dark .ticket small,
+body.dark .subtitle,
+body.dark .header small {
+    color: #94a3b8;
+}
+
+body.dark input {
+    background: #1e293b;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark #themeBtn {
+    background: #334155;
+    color: white;
+}
+/* Priorités des tickets */
+
+.priorite.faible {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.priorite.moyenne {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.priorite.urgente {
+    background: #fee2e2;
+    color: #dc2626;
+}
+/* Amélioration du formulaire */
+
+select {
+    background: white;
+    color: #18243b;
+    border: 1px solid #dce2ee;
+    padding: 12px 15px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Amélioration des boutons */
+
+.ticket .btn-resoudre {
+    background: #16a34a;
+    color: white;
+}
+
+.ticket .btn-supprimer {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Priorités */
+
+.ticket .priorite {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.ticket .priorite.faible {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.ticket .priorite.moyenne {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.ticket .priorite.urgente {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Select en Dark Mode */
+
+body.dark select {
+    background: #1e293b;
+    color: white;
+    border-color: #475569;
+}

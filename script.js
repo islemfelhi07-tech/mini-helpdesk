@@ -1,6 +1,9 @@
-function creerTicket(texte = null, resolu = false, ancienneDate = null) {
+function creerTicket(texte = null, resolu = false, ancienneDate = null, anciennePriorite = null) {
     let champ = document.getElementById("probleme");
     let probleme = texte === null ? champ.value : texte;
+    let priorite = texte === null
+    ? document.getElementById("priorite").value
+    : (anciennePriorite || "faible");
 
     if (probleme.trim() === "") {
         alert("Veuillez saisir un problème !");
@@ -14,6 +17,7 @@ function creerTicket(texte = null, resolu = false, ancienneDate = null) {
 
     ticket.dataset.probleme = probleme;
     ticket.dataset.date = date;
+    ticket.dataset.priorite = priorite;
 
     let titre = document.createElement("h3");
     titre.textContent = probleme;
@@ -24,6 +28,9 @@ function creerTicket(texte = null, resolu = false, ancienneDate = null) {
     let statut = document.createElement("span");
     statut.classList.add("statut");
     statut.textContent = "En attente";
+    let badgePriorite = document.createElement("span");
+    badgePriorite.classList.add("priorite", priorite);
+    badgePriorite.textContent = priorite;
 
     let bouton = document.createElement("button");
     bouton.textContent = "Supprimer";
@@ -58,6 +65,7 @@ function creerTicket(texte = null, resolu = false, ancienneDate = null) {
     ticket.appendChild(titre);
     ticket.appendChild(dateTicket);
     ticket.appendChild(statut);
+    ticket.appendChild(badgePriorite);
     ticket.appendChild(actions);
 
     document.getElementById("listeTickets").appendChild(ticket);
@@ -92,7 +100,8 @@ function sauvegarderTickets() {
             tickets.push({
                 probleme: ticket.dataset.probleme,
                 resolu: ticket.classList.contains("resolu"),
-                date: ticket.dataset.date
+                date: ticket.dataset.date,
+                priorite: ticket.dataset.priorite
             });
         });
 
@@ -110,7 +119,7 @@ let ticketsSauvegardes =
     JSON.parse(localStorage.getItem("tickets") || "[]");
 
 ticketsSauvegardes.forEach(function (ticket) {
-    creerTicket(ticket.probleme, ticket.resolu, ticket.date);
+    creerTicket(ticket.probleme, ticket.resolu, ticket.date, ticket.priorite);
 });
 function filtrerTickets(filtre) {
     let tickets = document.querySelectorAll("#listeTickets li");
@@ -141,3 +150,21 @@ function rechercherTickets() {
             texte.includes(recherche) ? "" : "none";
     });
 }
+const themeBtn = document.getElementById("themeBtn");
+
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+    themeBtn.textContent = "☀️ Light Mode";
+}
+
+themeBtn.addEventListener("click", function () {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        themeBtn.textContent = "☀️ Light Mode";
+        localStorage.setItem("theme", "dark");
+    } else {
+        themeBtn.textContent = "🌙 Dark Mode";
+        localStorage.setItem("theme", "light");
+    }
+});

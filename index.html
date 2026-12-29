@@ -23,7 +23,7 @@
                 Gérez et suivez vos demandes techniques.
             </p>
         </div>
-
+        <button id="themeBtn">🌙 Dark Mode</button>
         <div class="avatar">HD</div>
     </header>
 
@@ -31,18 +31,24 @@
 
         <p>Bienvenue dans notre application.</p>
 
-        <section>
-            <h2>Créer un ticket</h2>
+       <section>
+    <h2>Créer un ticket</h2>
 
-            <input
-                type="text"
-                id="probleme"
-                placeholder="Ecrire votre probleme">
+    <input
+        type="text"
+        id="probleme"
+        placeholder="Ecrire votre probleme">
 
-            <button onclick="creerTicket()">
-                Créer un ticket
-            </button>
-        </section>
+    <select id="priorite">
+        <option value="faible">🟢 Faible</option>
+        <option value="moyenne">🟠 Moyenne</option>
+        <option value="urgente">🔴 Urgente</option>
+    </select>
+
+    <button onclick="creerTicket()">
+        Créer un ticket
+    </button>
+</section>
 
         <section>
             <h2>Statistiques</h2>
