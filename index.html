@@ -1,17 +1,95 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
+
 <head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Mini Helpdesk</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <h1>Mini Helpdesk</h1>
-    <p>Bienvenue dans notre application.</p>
-    <input type="text" id="probleme" placeholder="Ecrire votre probleme">
-    <button onclick="creerTicket()">Créer un ticket</button>
-    <h2>Liste des tickets</h2>
-    <ul id="listeTickets"></ul>
+
+    <header class="header">
+        <div>
+            <small>ESPACE DE GESTION</small>
+
+            <h1>Help<span>Desk.</span></h1>
+
+            <p class="subtitle">
+                Gérez et suivez vos demandes techniques.
+            </p>
+        </div>
+
+        <div class="avatar">HD</div>
+    </header>
+
+    <main>
+
+        <p>Bienvenue dans notre application.</p>
+
+        <section>
+            <h2>Créer un ticket</h2>
+
+            <input
+                type="text"
+                id="probleme"
+                placeholder="Ecrire votre probleme">
+
+            <button onclick="creerTicket()">
+                Créer un ticket
+            </button>
+        </section>
+
+        <section>
+            <h2>Statistiques</h2>
+
+            <div class="stats">
+                <p id="compteur">
+                    Nombre de tickets : 0
+                </p>
+
+                <p id="compteurResolus">
+                    Tickets résolus : 0
+                </p>
+
+                <p id="compteurAttente">
+                    Tickets en attente : 0
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Liste des tickets</h2>
+
+            <input
+                type="text"
+                id="recherche"
+                placeholder="Rechercher un ticket..."
+                oninput="rechercherTickets()">
+
+            <button onclick="filtrerTickets('tous')">
+                Tous
+            </button>
+
+            <button onclick="filtrerTickets('attente')">
+                En attente
+            </button>
+
+            <button onclick="filtrerTickets('resolus')">
+                Résolus
+            </button>
+
+            <ul id="listeTickets"></ul>
+        </section>
+
+    </main>
+
     <script src="script.js"></script>
 
 </body>
+
 </html>
