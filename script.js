@@ -50,6 +50,24 @@ function creerTicket(texte = null, resolu = false, ancienneDate = null, ancienne
         ticket.classList.add("resolu");
         mettreAJour();
     };
+    boutonResoudre.onclick = function () {
+    statut.textContent = "Résolu";
+    ticket.classList.add("resolu");
+    mettreAJour();
+};
+
+// 👇 Code jdid
+let boutonModifier = document.createElement("button");
+boutonModifier.textContent = "Modifier";
+boutonModifier.classList.add("btn-modifier");
+boutonModifier.onclick = function () {
+    let nouveauTexte = prompt("Modifier le problème :");
+  if (nouveauTexte && nouveauTexte.trim() !== "") {
+    titre.textContent = nouveauTexte;
+    ticket.dataset.probleme = nouveauTexte;
+    mettreAJour();
+}
+};
 
     if (resolu) {
         statut.textContent = "Résolu";
@@ -58,7 +76,7 @@ function creerTicket(texte = null, resolu = false, ancienneDate = null, ancienne
 
     let actions = document.createElement("div");
     actions.classList.add("actions");
-
+    actions.appendChild(boutonModifier);
     actions.appendChild(boutonResoudre);
     actions.appendChild(bouton);
 
