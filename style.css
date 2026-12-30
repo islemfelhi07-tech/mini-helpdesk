@@ -233,15 +233,17 @@ main {
 }
 
 .ticket h3 {
+    font-size: 19px;
+    font-weight: 700;
     color: #1e293b;
     margin: 0 0 10px;
-    overflow-wrap: anywhere;
 }
 
 .ticket small {
     display: block;
     color: #64748b;
-    margin-bottom: 12px;
+    font-size: 13px;
+    margin-bottom: 16px;
 }
 
 /* Statut */
@@ -252,6 +254,7 @@ main {
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 13px;
+    font-weight: 600;
 }
 
 .ticket.resolu .statut {
@@ -351,6 +354,13 @@ body.dark #themeBtn {
     background: #fee2e2;
     color: #dc2626;
 }
+.priorite {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
 /* Amélioration du formulaire */
 
 select {
@@ -407,4 +417,57 @@ body.dark select {
     background: #1e293b;
     color: white;
     border-color: #475569;
+}
+/* Organisation des boutons du ticket */
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.actions button {
+    width: auto;
+    padding: 8px 11px;
+    font-size: 12px;
+    border-radius: 8px;
+    margin: 0;
+}
+/* Couleurs des boutons d'action */
+
+.actions button:nth-child(1) {
+    background: #eef2ff !important;
+    color: #4f46e5 !important;
+}
+
+.actions button:nth-child(2) {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+}
+
+.actions button:nth-child(3) {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+}
+
+.actions button:hover {
+    filter: brightness(0.96);
+    transform: translateY(-1px);
+}
+.ticket {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ticket:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+.ticket .statut {
+    margin-right: 8px;
+}
+.ticket.ticket.resolu .statut{
+    background: #dcfce7;
+    color: #15803d;
 }
