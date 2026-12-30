@@ -1,12 +1,16 @@
 function creerTicket(texte = null, resolu = false, ancienneDate = null, anciennePriorite = null) {
     let champ = document.getElementById("probleme");
-    let probleme = texte === null ? champ.value : texte;
+    let probleme = (texte === null ? champ.value : texte).trim();
     let priorite = texte === null
     ? document.getElementById("priorite").value
     : (anciennePriorite || "faible");
 
     if (probleme.trim() === "") {
         alert("Veuillez saisir un problème !");
+        return;
+    }
+    if (texte === null && probleme.length > 100) {
+        alert("Le titre ne doit pas dépasser 100 caractères.");
         return;
     }
 
@@ -58,9 +62,19 @@ boutonModifier.textContent = "Modifier";
 boutonModifier.classList.add("btn-modifier");
 boutonModifier.onclick = function () {
 let nouveauTexte = prompt("Modifier le problème :", titre.textContent);
-  if (nouveauTexte && nouveauTexte.trim() !== "") {
-titre.textContent = nouveauTexte.trim();
-ticket.dataset.probleme = nouveauTexte.trim();
+if (nouveauTexte === "") {
+    alert("Le titre ne peut pas être vide.");
+    return;
+}
+
+if (nouveauTexte !== "") {
+    if (nouveauTexte.length > 100) {
+        alert("Le titre ne doit pas dépasser 100 caractères.");
+        return;
+    }
+
+    titre.textContent = nouveauTexte;
+    ticket.dataset.probleme = nouveauTexte;
     mettreAJour();
 }
 };
