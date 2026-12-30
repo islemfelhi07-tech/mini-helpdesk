@@ -36,10 +36,12 @@ function creerTicket(texte = null, resolu = false, ancienneDate = null, ancienne
     bouton.textContent = "Supprimer";
     bouton.classList.add("btn-supprimer");
 
-    bouton.onclick = function () {
+bouton.onclick = function () {
+    if (confirm("Voulez-vous vraiment supprimer ce ticket ?")) {
         ticket.remove();
         mettreAJour();
-    };
+    }
+};
 
     let boutonResoudre = document.createElement("button");
     boutonResoudre.textContent = "Résoudre";
