@@ -1,4 +1,29 @@
-function creerTicket(texte = null, resolu = false, ancienneDate = null, anciennePriorite = null) {
+async function envoyerTicket(probleme, priorite) {
+    try {
+        const reponse = await fetch("/tickets", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                titre: probleme,
+                priorite: priorite
+            })
+        });
+
+        if (!reponse.ok) {
+            throw new Error("Erreur serveur");
+        }
+
+        return await reponse.json();
+    } catch (erreur) {
+        console.error(erreur);
+        alert("Impossible d'envoyer le ticket.");
+        return null;
+    }
+}
+async function creerTicket(texte = null, resolu = false, ancienneDate = null, anciennePriorite = null, id = null) {
+    
     let champ = document.getElementById("probleme");
     let probleme = (texte === null ? champ.value : texte).trim();
     let priorite = texte === null
@@ -9,10 +34,18 @@ function creerTicket(texte = null, resolu = false, ancienneDate = null, ancienne
         alert("Veuillez saisir un problème !");
         return;
     }
-    if (texte === null && probleme.length > 100) {
-        alert("Le titre ne doit pas dépasser 100 caractères.");
+    if (texte === null) {
+    const ticketServeur = await envoyerTicket(probleme, priorite);
+
+    if (!ticketServeur) {
         return;
     }
+
+    id = ticketServeur.id;
+}
+
+
+
 
     let ticket = document.createElement("li");
     ticket.classList.add("ticket");
@@ -22,6 +55,9 @@ function creerTicket(texte = null, resolu = false, ancienneDate = null, ancienne
     ticket.dataset.probleme = probleme;
     ticket.dataset.date = date;
     ticket.dataset.priorite = priorite;
+   if (id != null) {
+    ticket.dataset.id = id;
+}
 
     let titre = document.createElement("h3");
     titre.textContent = probleme;
@@ -127,6 +163,7 @@ function sauvegarderTickets() {
     document.querySelectorAll("#listeTickets li")
         .forEach(function (ticket) {
             tickets.push({
+                id: ticket.dataset.id || null,
                 probleme: ticket.dataset.probleme,
                 resolu: ticket.classList.contains("resolu"),
                 date: ticket.dataset.date,
@@ -148,7 +185,13 @@ let ticketsSauvegardes =
     JSON.parse(localStorage.getItem("tickets") || "[]");
 
 ticketsSauvegardes.forEach(function (ticket) {
-    creerTicket(ticket.probleme, ticket.resolu, ticket.date, ticket.priorite);
+    creerTicket(
+        ticket.probleme,
+        ticket.resolu,
+        ticket.date,
+        ticket.priorite,
+        ticket.id
+    );
 });
 function filtrerTickets(filtre) {
     let tickets = document.querySelectorAll("#listeTickets li");
@@ -197,3 +240,29 @@ themeBtn.addEventListener("click", function () {
         localStorage.setItem("theme", "light");
     }
 });
+async function chargerTickets() {
+    const reponse = await fetch("/tickets");
+    const ticketsServeur = await reponse.json();
+
+    ticketsServeur.forEach(function(ticket) {
+        const ticketExistant = Array.from(
+            document.querySelectorAll("#listeTickets .ticket")
+        ).find(function(element) {
+            return element.dataset.id === String(ticket.id);
+        });
+
+        if (!ticketExistant) {
+            creerTicket(
+                ticket.titre,
+                ticket.statut === "Résolu",
+                null,
+                ticket.priorite.toLowerCase(),
+                ticket.id
+            );
+        }
+    });
+
+    sauvegarderTickets();
+}
+
+chargerTickets();
